@@ -50,6 +50,10 @@
   ol { padding-left: 1.2rem; }
   table { border-collapse: collapse; width: 100%; }
   td, th { text-align: left; padding: .35rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin: 1rem 0; }
+  .shots figure { margin: 0; }
+  .shots img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; display: block; }
+  .shots figcaption { font-size: .85rem; color: var(--muted); margin-top: .35rem; }
   footer { margin-top: 3rem; font-size: .85rem; color: var(--muted); }
   a { color: var(--accent); }
 </style>
@@ -128,6 +132,34 @@
       and (Linux) GTK 4 and helps installing what is missing.</li>
   </ol>
   <p class="muted" data-l="en">The launcher's own user interface is German for now.</p>
+
+  <h2><span data-l="de">Voraussetzungen</span><span data-l="en">Prerequisites</span></h2>
+  <p>
+    <span data-l="de">Der Launcher richtet ein, was Freya TDE zum Arbeiten braucht: rust-analyzer per Klick, den Debugger
+      (lldb-dap aus LLVM) über die Paketverwaltung – den Befehl zeigt er zum Kopieren oder Ausführen. Auch versteckte
+      Abhängigkeiten erkennt er: lldb-dap startet unter Windows nur mit Python, also bietet er Python gleich mit an.
+      Aufgenommen auf einem frischen Windows 11:</span>
+    <span data-l="en">The launcher sets up what Freya TDE needs: rust-analyzer with one click, the debugger (lldb-dap from
+      LLVM) through the package manager – it shows the command to copy or run. It spots hidden dependencies, too:
+      lldb-dap only starts with Python on Windows, so it offers Python as well. Taken on a fresh Windows 11:</span>
+  </p>
+  <div class="shots">
+    <figure>
+      <img src="prerequisites-before.png" width="786" height="574" loading="lazy"
+        alt="DS-Launcher, Voraussetzungen: rust-analyzer und Debugger fehlen">
+      <figcaption><span data-l="de">Vorher: rust-analyzer und Debugger fehlen</span><span data-l="en">Before: rust-analyzer and debugger missing</span></figcaption>
+    </figure>
+    <figure>
+      <img src="prerequisites-python.png" width="786" height="574" loading="lazy"
+        alt="DS-Launcher, Voraussetzungen: lldb-dap gefunden, Python fehlt noch">
+      <figcaption><span data-l="de">lldb-dap gefunden, Python fehlt noch</span><span data-l="en">lldb-dap found, Python still missing</span></figcaption>
+    </figure>
+    <figure>
+      <img src="prerequisites-after.png" width="786" height="574" loading="lazy"
+        alt="DS-Launcher, Voraussetzungen: alles eingerichtet">
+      <figcaption><span data-l="de">Danach: alles eingerichtet</span><span data-l="en">After: everything set up</span></figcaption>
+    </figure>
+  </div>
 
   <h2><span data-l="de">Programme im Katalog</span><span data-l="en">Programs in the catalog</span></h2>
   <table id="programs"><tr><td class="muted">…</td></tr></table>
