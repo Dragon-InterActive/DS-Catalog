@@ -48,6 +48,11 @@ pub struct Catalog {
     /// When the catalog was made (ISO date, informative).
     pub generated: String,
     pub programs: Vec<Program>,
+    /// Tools that are useful but not needed by any program (e.g. `git`,
+    /// `gh`); the launcher shows them under "Optional". Ids as in
+    /// [`Program::prerequisites`].
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub optional_prerequisites: Vec<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -67,6 +72,13 @@ pub struct Program {
     /// the other way round), e.g. Freya TDE brings the CT-Editor.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub requires: Vec<String>,
+    /// What the program needs on the system, as ids of the launcher's
+    /// checks (`cargo`, `rustup`, `rust-analyzer`, `clippy`, `rustfmt`,
+    /// `debugger`, `gtk4`, `git`, `gh`). A launcher that does not know an id
+    /// skips it; checks that do not apply on a system (GTK outside Linux)
+    /// are left out there.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub prerequisites: Vec<String>,
     pub releases: Vec<Release>,
 }
 

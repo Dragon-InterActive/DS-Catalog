@@ -2,6 +2,11 @@
 # Catalog source: which programs come from which repository.
 # Schema: crates/ds-sign/src/catalog_build.rs
 
+# Was nützlich ist, aber von keinem Programm gebraucht wird – im Launcher unter
+# „Voraussetzungen → Optional“. Ids der Prüfungen des Launchers.
+# Useful tools no program needs – shown under "Optional" (ids of the launcher's checks).
+optional-prerequisites = ["git", "gh"]
+
 [[program]]
 id = "freya-tde"
 name = "Freya TDE"
@@ -16,6 +21,9 @@ brew-platforms = ["macos-aarch64"]
 # Freya TDE bringt den CT-Editor mit, wenn er fehlt (nicht umgekehrt; DS-Launcher ≥ 0.2.0).
 # Freya TDE installs the CT-Editor along if missing (not the other way round).
 requires = ["ct-editor"]
+# Was das Programm auf dem System braucht (Prüfungen des Launchers; GTK nur unter Linux).
+# What the program needs on the system (the launcher's checks; GTK on Linux only).
+prerequisites = ["cargo", "rustup", "rust-analyzer", "clippy", "rustfmt", "debugger", "gtk4"]
 
 [[program]]
 id = "ct-editor"
@@ -26,6 +34,8 @@ homepage = "https://github.com/Freya-TDE/CT-E"
 license = "MIT OR Apache-2.0"
 repository = "Freya-TDE/CT-E"
 formula = "freya-tde/tap/ct-editor"
+# Der CT-Editor ruft die Cargo-Kommandozeile auf. / The CT-Editor runs cargo.
+prerequisites = ["cargo", "gtk4"]
 
 [[program]]
 id = "ds-launcher"

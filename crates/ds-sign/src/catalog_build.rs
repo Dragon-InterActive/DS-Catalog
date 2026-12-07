@@ -40,6 +40,9 @@ use serde::Deserialize;
 pub struct Source {
     #[serde(rename = "program", default)]
     pub programs: Vec<ProgramSource>,
+    /// Tools shown under "Optional" in the launcher (ids of its checks).
+    #[serde(rename = "optional-prerequisites", default)]
+    pub optional_prerequisites: Vec<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -68,6 +71,9 @@ pub struct ProgramSource {
     /// Programs installed together with this one if they are missing.
     #[serde(default)]
     pub requires: Vec<String>,
+    /// What the program needs on the system (ids of the launcher's checks).
+    #[serde(default)]
+    pub prerequisites: Vec<String>,
 }
 
 fn default_prefix() -> String {
@@ -248,6 +254,7 @@ pub fn build(source: &Source, github: &GitHub, generated: &str) -> Result<Catalo
             homepage: p.homepage.clone(),
             license: p.license.clone(),
             requires: p.requires.clone(),
+            prerequisites: p.prerequisites.clone(),
             releases,
         });
     }
@@ -255,6 +262,7 @@ pub fn build(source: &Source, github: &GitHub, generated: &str) -> Result<Catalo
         format: FORMAT,
         generated: generated.to_owned(),
         programs,
+        optional_prerequisites: source.optional_prerequisites.clone(),
     };
     catalog.validate().map_err(|e| e.to_string())?;
     Ok(catalog)
@@ -281,6 +289,20 @@ pub fn today() -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_catalog_source_parses_with_prerequisites() {
+        let source: Source =
+            toml::from_str(include_str!("../../../programs.toml")).expect("programs.toml");
+        assert_eq!(source.optional_prerequisites, ["git", "gh"]);
+        let program = |id: &str| source.programs.iter().find(|p| p.id == id).unwrap();
+        assert!(
+            program("freya-tde")
+                .prerequisites
+                .contains(&"debugger".to_owned())
+        );
+        assert_eq!(program("ct-editor").prerequisites, ["cargo", "gtk4"]);
+    }
 
     #[test]
     fn asset_names() {
